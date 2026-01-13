@@ -21,6 +21,7 @@ export default async function HomePage() {
   // near query value is expected in a CSV format: 'longitude,latitude,maxDistance,minDistance'
   const near = `${longitude},${latitude},${meters},0`
 
+  // This query which uses the near operator on a field within the locations collection works fine.
   const locations = await payload.find({
     collection: 'locations',
     where: {
@@ -28,6 +29,8 @@ export default async function HomePage() {
     },
   })
 
+  // However, this one which attempts to query the same field but from
+  // a relationship field via the stores collection produces an error.
   const stores = await payload.find({
     collection: 'stores',
     where: {
